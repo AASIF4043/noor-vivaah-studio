@@ -1,0 +1,6 @@
+{
+  "name": "Noor & Vivaah Studio",
+  "description": "Copyright-free luxury wedding invitation prompt studio with 20 Indian heritage themes, 10 Muslim Nikah themes, live interactive mobile previews, single-file HTML export, and printable client QR cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

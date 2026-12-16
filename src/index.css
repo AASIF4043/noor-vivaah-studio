@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-editorial: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-arabic: 'Amiri', Georgia, serif;
+    --font-hindi: 'Noto Sans Devanagari', sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF9F6;
+    color: #18181B;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+.font-hindi {
+  font-family: var(--font-hindi);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth compositor-only animations for the live mobile invitation preview */
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(24px, 115%, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes slowKenBurns {
+  0% {
+    transform: scale(1.03);
+  }
+  50% {
+    transform: scale(1.11);
+  }
+  100% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes softFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes burstOut {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--tx, 40px), var(--ty, -60px), 0) rotate(var(--rot, 180deg)) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: petalDrift var(--dur, 7s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-sway {
+  animation: gentleSway 4.2s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-kenburns {
+  animation: slowKenBurns 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float {
+  animation: softFloat 2.8s ease-in-out infinite;
+}
+
+.animate-burst {
+  animation: burstOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom sleek scrollbar for phone preview & prompt panel */
+.studio-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(24, 24, 27, 0.16);
+  border-radius: 999px;
+}
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(24, 24, 27, 0.28);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-qr-area,
+  #printable-qr-area * {
+    visibility: visible;
+  }
+  #printable-qr-area {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+  }
+}
